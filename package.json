@@ -13,6 +13,6 @@
   "devDependencies": {
     "@google/clasp": "2.5.0",
     "eslint": "9.39.5",
-    "globals": "15.15.0"
+    "globals": "17.15.0"
   }
 }
