@@ -11,8 +11,8 @@
     "lint": "eslint src"
   },
   "devDependencies": {
-    "@google/clasp": "^2.4.2",
-    "eslint": "^9.0.0",
-    "globals": "^15.0.0"
+    "@google/clasp": "3.2.0",
+    "eslint": "9.39.5",
+    "globals": "17.15.0"
   }
 }

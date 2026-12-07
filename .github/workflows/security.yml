@@ -1,0 +1,40 @@
+name: security
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  osv-scan:
+    uses: gr1m0h/.github/.github/workflows/osv-scanner.yml@99253f73c48e6c3c4bcafe98ae297b472224268d # v1.1.22
+    with:
+      # These repositories may have no manifests supported by OSV.
+      scan-args: |-
+        --allow-no-lockfiles
+        --recursive
+        ./
+    permissions:
+      contents: read
+      security-events: write
+  gitleaks:
+    uses: gr1m0h/.github/.github/workflows/gitleaks.yml@99253f73c48e6c3c4bcafe98ae297b472224268d # v1.1.22
+    permissions:
+      contents: read
+      pull-requests: read
+  dependency-review:
+    if: github.event.repository.private == false
+    uses: gr1m0h/.github/.github/workflows/dependency-review.yml@99253f73c48e6c3c4bcafe98ae297b472224268d # v1.1.22
+    permissions:
+      contents: read
+      pull-requests: read
+  actionlint:
+    uses: gr1m0h/.github/.github/workflows/actions-pin-lint.yml@99253f73c48e6c3c4bcafe98ae297b472224268d # v1.1.22
+
+  codeql:
+    uses: gr1m0h/.github/.github/workflows/codeql-typescript.yml@99253f73c48e6c3c4bcafe98ae297b472224268d # v1.1.22
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
